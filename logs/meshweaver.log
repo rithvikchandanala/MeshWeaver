@@ -1,0 +1,16 @@
+2026-11-17 23:41:40 - MeshWeaver - INFO - ==================================================
+2026-11-17 23:41:40 - MeshWeaver - INFO - MeshWeaver Logging System Started
+2026-11-17 23:41:40 - MeshWeaver - INFO - ==================================================
+2026-11-17 23:41:40 - MeshWeaver - INFO - Application initialized successfully.
+2026-11-17 23:41:40 - MeshWeaver - INFO - Node connected: ID=node-001, Address=127.0.0.1:8765
+2026-11-17 23:41:40 - MeshWeaver - INFO - Task submitted: ID=task-001, Type=addition
+2026-11-17 23:41:40 - MeshWeaver - INFO - Task completed successfully: ID=task-001
+2026-11-17 23:41:40 - MeshWeaver - DEBUG - Heartbeat received from node: node-001
+2026-11-17 23:41:40 - MeshWeaver - WARNING - Recovery initiated for node=node-002, task=task-002
+2026-11-17 23:41:40 - MeshWeaver - WARNING - This is a sample warning.
+2026-11-17 23:41:40 - MeshWeaver - ERROR - This is a sample error.
+2026-11-17 23:41:40 - MeshWeaver - INFO - Logging system test completed.
+2026-11-17 23:43:31 - MeshWeaver - INFO - Logging configuration loaded.
+2026-11-17 23:43:31 - MeshWeaver - DEBUG - Debug logging is enabled.
+2026-11-17 23:43:31 - MeshWeaver - WARNING - Sample warning message.
+2026-11-17 23:43:31 - MeshWeaver - ERROR - Sample error message.

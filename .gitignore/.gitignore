@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Logs and databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Security files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Java JDK folder
+network/oracleJdk-27/

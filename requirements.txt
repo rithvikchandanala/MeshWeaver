@@ -1,0 +1,5 @@
+# MeshWeaver - Zero-Dependency P2P Async Task Broker
+
+# Python version: 3.9 or later
+# External packages: None
+# All modules use Python standard library.
