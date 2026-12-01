@@ -11,6 +11,8 @@ Features:
 6. Multiple node support
 7. Scheduler integration
 8. DHT Registry integration
+9. Asynchronous TaskWorker integration
+10. Remote task submission and result retrieval
 
 Run from the MeshWeaver project root.
 """
@@ -27,9 +29,9 @@ from reliability.heartbeat import HeartbeatManager
 from discovery.kademlia import KademliaNode
 from discovery.routing_table import is_valid_node_id
 
-# STEP 1: Import Scheduler and DHT Registry
 from scheduler.task_router import TaskRouter
 from scheduler.dht_registry import DHTRegistry
+from execution.worker import TaskWorker
 
 
 # -----------------------------------------
@@ -85,16 +87,22 @@ class MeshWeaverNode:
             node_id=self.node_id
         )
 
-        # STEP 2: Initialize the Scheduler.
+        # Initialize Scheduler.
         self.task_router = TaskRouter()
 
-        # STEP 2: Initialize the DHT Registry.
-        # Connect Kademlia with the Scheduler.
+        # Initialize DHT Registry.
         self.dht_registry = DHTRegistry(
             dht_node=self.kademlia,
             task_router=self.task_router,
             tcp_host=self.host,
             tcp_port=self.port
+        )
+
+        # Initialize asynchronous TaskWorker.
+        self.worker = TaskWorker(
+            worker_id=f"mesh-worker-{self.port}",
+            max_concurrent_tasks=3,
+            task_timeout=30
         )
 
         # Initialize peer manager.
@@ -162,6 +170,11 @@ class MeshWeaverNode:
                     message = json.loads(
                         data.decode("utf-8")
                     )
+
+                    if not isinstance(message, dict):
+                        raise ValueError(
+                            "Message must be a JSON object"
+                        )
 
                     response = await self.process_message(
                         message
@@ -290,6 +303,72 @@ class MeshWeaverNode:
             return {
                 "status": "success",
                 "metrics": self.metrics
+            }
+
+        # ---------------------------------
+        # TASK WORKER OPERATIONS
+        # ---------------------------------
+
+        elif operation == "submit_task":
+
+            task = message.get("task")
+
+            if not isinstance(task, dict):
+                return {
+                    "status": "error",
+                    "message": "Missing or invalid task"
+                }
+
+            task_id = await self.worker.submit_task(task)
+
+            return {
+                "status": "success",
+                "message": "Task submitted successfully",
+                "task_id": task_id,
+                "task_status": "queued"
+            }
+
+        elif operation == "get_task_status":
+
+            task_id = message.get("task_id")
+
+            if not isinstance(task_id, str) or not task_id:
+                return {
+                    "status": "error",
+                    "message": "Missing or invalid task_id"
+                }
+
+            status = self.worker.get_task_status(task_id)
+
+            return {
+                "status": "success",
+                "task_id": task_id,
+                "task_status": status
+            }
+
+        elif operation == "get_task_result":
+
+            task_id = message.get("task_id")
+
+            if not isinstance(task_id, str) or not task_id:
+                return {
+                    "status": "error",
+                    "message": "Missing or invalid task_id"
+                }
+
+            result = self.worker.get_task_result(task_id)
+
+            return {
+                "status": "success",
+                "task_id": task_id,
+                "result": result
+            }
+
+        elif operation == "get_worker_statistics":
+
+            return {
+                "status": "success",
+                "statistics": self.worker.get_statistics()
             }
 
         else:
@@ -525,6 +604,9 @@ class MeshWeaverNode:
 
         await self.start_server()
 
+        # Start asynchronous task workers.
+        await self.worker.start()
+
         await self.heartbeat_manager.start()
 
         self.running = True
@@ -548,6 +630,9 @@ class MeshWeaverNode:
 
         self.running = False
 
+        # Stop workers and cancel tasks still in progress.
+        await self.worker.stop(wait=False)
+
         await self.heartbeat_manager.stop()
 
         await self.peer_manager.disconnect_all()
@@ -562,6 +647,7 @@ class MeshWeaverNode:
         logger.info(
             "MeshWeaver node stopped"
         )
+
 
 # =========================================
 # RUN NODE
