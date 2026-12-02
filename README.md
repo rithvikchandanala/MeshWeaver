@@ -1,5 +1,6 @@
 MeshWeaver: Zero-Dependency P2P Async Task Broker
 1. Project Overview
+ 
 MeshWeaver is a zero-dependency, peer-to-peer (P2P) asynchronous task broker developed using Python.
 
 The main purpose of this project is to distribute tasks among multiple nodes in a decentralized network without depending on a single central server.
