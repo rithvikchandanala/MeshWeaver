@@ -28,8 +28,6 @@ Day 5 – DHT Registry Integration
 - Integrated the DHT Registry with the Scheduler.
 - Tested DHT communication between two nodes.
 
-Week 1 Outcome:
-Successfully established the basic distributed networking infrastructure, peer communication, and Kademlia-based node discovery.
 
 
 Week 2: Task Processing and Remote Execution
@@ -64,24 +62,8 @@ Day 5 – Remote Task Execution and Testing
 - Confirmed the result of the calculation `10 + 20 = 30`.
 - Committed the working implementation to GitHub.
 
-Week 2 Outcome:
-Successfully demonstrated remote task submission and execution between two MeshWeaver nodes using TCP communication and asynchronous workers.
 
----
 
-Current Project Status
-
- Completed
-- Project architecture and modular structure
-- TCP peer communication
-- Kademlia DHT integration
-- DHT STORE and FIND_VALUE testing
-- DHT Registry integration
-- Task serialization and validation
-- Asynchronous TaskWorker
-- TaskRouter and LoadBalancer modules
-- Integrated node runtime
-- Remote task execution between two nodes
 
  Upcoming Development
 - Automatic Scheduler-based task forwarding
