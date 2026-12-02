@@ -64,7 +64,7 @@ Day 5 – Remote Task Execution and Testing
 - Confirmed the result of the calculation `10 + 20 = 30`.
 - Committed the working implementation to GitHub.
 
-**Week 2 Outcome:
+Week 2 Outcome:
 Successfully demonstrated remote task submission and execution between two MeshWeaver nodes using TCP communication and asynchronous workers.
 
 ---
