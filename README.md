@@ -13,6 +13,8 @@ The system uses asynchronous programming to handle multiple tasks efficiently. I
 MeshWeaver includes task scheduling, load balancing, task routing, heartbeat monitoring, failure detection, recovery mechanisms, authentication, TLS security, data serialization, and a monitoring dashboard.
 
 The project is designed using Python's standard library wherever possible, reducing external dependencies and making the system lightweight and easy to run.
+
+
 2. Project Objectives
 The main objectives of MeshWeaver are:
 
