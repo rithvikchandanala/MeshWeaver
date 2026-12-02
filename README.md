@@ -39,7 +39,9 @@ The main objectives of MeshWeaver are:
 11. Minimize external dependencies: Use Python standard-library modules wherever practical to keep the project lightweight and portable.
 
 12. Improve scalability and reliability: Design the system so that additional nodes can join the network and contribute to task processing.
- Week 1: Core Architecture and Distributed Networking
+
+ 
+Week 1: Core Architecture and Distributed Networking
 
 Day 1 – Project Setup and Architecture
 - Defined the project objective and system requirements.
